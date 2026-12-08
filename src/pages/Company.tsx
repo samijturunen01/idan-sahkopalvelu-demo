@@ -29,7 +29,7 @@ export function Company() {
           <div>
             <SectionIntro eyebrow="Oikeudet" id="rekisteri-otsikko" title="Rekisteröity Tukesiin – tarkistettavissa kenen tahansa toimesta.">
               Tukes neuvoo käyttämään sähkötöissä rekisteröityä sähköurakoitsijaa, jolla on työhön riittävät oikeudet. Idän Sähköpalvelulla on toimintaoikeus A:
-              sähköasennustyöt ja sähkölaitekorjaukset enintään 1000 voltin jännitteellä.
+              sähköasennustyöt ja sähkölaitekorjaukset enintään 1000&nbsp;voltin jännitteellä.
             </SectionIntro>
             <p className="mt-6 text-lg text-slate">
               Rekisteritiedoista näkyvät yrityksen vastuuhenkilö ja toimintaoikeus – ne kertovat, millaisia sähkötöitä yritys saa tehdä. Asennukset tarkastetaan ennen

@@ -120,10 +120,10 @@ export function Layout() {
 
       {/* Phone-sized sticky contact bar: call + request; the page has matching bottom padding. */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-night-3 bg-night p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
-        <PhoneLink phone={phone} location="call_bar" className="btn !min-h-12 bg-night-2 text-snow">
+        <PhoneLink phone={phone} location="call_bar" className="btn !min-h-12 !px-3 bg-night-2 text-snow">
           <Phone aria-hidden="true" className="h-5 w-5 text-volt" /> Soita
         </PhoneLink>
-        <Link to={FORM_PATH} className="btn btn-primary !min-h-12" onClick={ctaClick('call_bar', 'pyyda_tarjous')}>
+        <Link to={FORM_PATH} className="btn btn-primary !min-h-12 !px-3 whitespace-nowrap" onClick={ctaClick('call_bar', 'pyyda_tarjous')}>
           Pyydä tarjous
         </Link>
       </div>

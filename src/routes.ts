@@ -23,7 +23,7 @@ export const routes = defineRoutes(
       path: '/palvelut',
       title: 'Sähköasennukset, keskukset ja viankorjaus',
       description:
-        'Sähköasennukset, keskusten uusiminen, saneeraus, viankorjaus sekä kiinteistöjen sähkötyöt Tuupovaarasta. Tukesin A-oikeudet, enintään 1000 V.',
+        'Sähköasennukset, keskusten uusiminen, saneeraus, viankorjaus sekä kiinteistöjen sähkötyöt Tuupovaarasta. Tukesin A-oikeudet, enintään 1000 V.',
       nav: { label: 'Palvelut', order: 10 },
       sections: services.map((s) => ({ id: s.id, label: s.short })),
       jsonLd: ({ siteUrl }) =>

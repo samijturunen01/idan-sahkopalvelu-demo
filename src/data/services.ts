@@ -62,7 +62,7 @@ export const services: readonly Service[] = [
       'Vianetsintä mittaamalla',
       'Rikkoutuneiden pistorasioiden, kytkinten ja valaisinten korjaus',
       'Laukeavan vikavirtasuojan tai palavan sulakkeen syyn selvitys',
-      'Sähkölaitteiden korjaukset (enintään 1000 V)',
+      'Sähkölaitteiden korjaukset (enintään 1000 V)',
     ],
     note: 'Tukesin ohjeen mukaan sähkölaitteita saavat korjata Tukesin rekisteröimät sähköalan asennus- ja huoltoliikkeet.',
     formValue: 'vika',

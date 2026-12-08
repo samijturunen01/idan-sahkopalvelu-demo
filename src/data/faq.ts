@@ -80,7 +80,7 @@ export const faqGroups: readonly FaqGroup[] = [
         question: 'Saako sähkötöistä kotitalousvähennystä?',
         answer: [
           'Kotitalousvähennystä voi Verohallinnon mukaan saada, kun ostaa kotiinsa esimerkiksi remonttitöitä – myös vapaa-ajan asunnolla tehdyistä töistä. Vähennys koskee työn osuutta laskusta.',
-          'Vuosina 2026 ja 2027 vähennyksen enimmäismäärä on 2 100 euroa ja omavastuu 150 euroa henkilöltä. Pyydä laskulle työn osuus eriteltynä.',
+          'Vuosina 2026 ja 2027 vähennyksen enimmäismäärä on 2 100 euroa ja omavastuu 150 euroa henkilöltä. Pyydä laskulle työn osuus eriteltynä.',
         ],
         source: { label: 'Verohallinto: Kotitalousvähennys', href: VERO_KOTITALOUS },
       },
@@ -101,7 +101,7 @@ export const faqGroups: readonly FaqGroup[] = [
         id: 'a-oikeudet',
         question: 'Mitä A-toimintaoikeus tarkoittaa?',
         answer: [
-          'Tukesin selitteen mukaan A-oikeus kattaa sähköasennustyöt ja sähkölaitekorjaukset enintään 1000 voltin jännitteellä. Siihen kuuluvat tavalliset kotien, mökkien, maatilojen ja toimitilojen sähkötyöt.',
+          'Tukesin selitteen mukaan A-oikeus kattaa sähköasennustyöt ja sähkölaitekorjaukset enintään 1000 voltin jännitteellä. Siihen kuuluvat tavalliset kotien, mökkien, maatilojen ja toimitilojen sähkötyöt.',
         ],
         source: { label: 'Tukes: Toimintaoikeuksien selitteet', href: 'https://tukes.fi/asiointi/rekisterit-ja-patevyydet/toimintaoikeuksien-selitteet' },
       },

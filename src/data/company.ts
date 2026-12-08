@@ -11,7 +11,7 @@ export const company = {
   industry: 'Sähköasennus (TOL 43210)',
   tukes: {
     right: 'A',
-    rightText: 'Sähköasennustyöt ja sähkölaitekorjaus (enintään 1000 V)',
+    rightText: 'Sähköasennustyöt ja sähkölaitekorjaus (enintään 1000 V)',
     person: 'Sami Tuupanen',
     validity: 'Toistaiseksi',
     customerNo: '218975-001',

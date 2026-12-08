@@ -75,7 +75,7 @@ export function DeductionNote({ className = '' }: { className?: string }) {
       <Eyebrow className="on-light">Kotitalousvähennys</Eyebrow>
       <p className="mt-3 font-display text-2xl font-extrabold md:text-[1.7rem]">Työn osuudesta voi saada kotitalousvähennystä – myös mökillä.</p>
       <p className="mt-3 text-slate">
-        Verohallinnon mukaan vuosina 2026 ja 2027 vähennyksen enimmäismäärä on 2 100 euroa ja omavastuu 150 euroa henkilöltä. Vähennys koskee kodissa tai vapaa-ajan asunnolla tehtyä työtä.
+        Verohallinnon mukaan vuosina 2026 ja 2027 vähennyksen enimmäismäärä on 2&nbsp;100&nbsp;euroa ja omavastuu 150&nbsp;euroa henkilöltä. Vähennys koskee kodissa tai vapaa-ajan asunnolla tehtyä työtä.
       </p>
       <p className="mt-4 text-sm text-slate">
         Lähde:{' '}

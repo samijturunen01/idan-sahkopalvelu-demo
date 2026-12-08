@@ -9,7 +9,7 @@ export function Services() {
   return (
     <>
       <PageHeader eyebrow="Palvelut" title="Sähköasennukset, keskukset ja viankorjaus" aside={<HeaderPhone />}>
-        Kaikki tavalliset sähkötyöt enintään 1000 voltin jännitteellä – Tukesin A-toimintaoikeuden mukaisesti. Valitse osa-alue tai pyydä tarjous suoraan.
+        Kaikki tavalliset sähkötyöt enintään 1000&nbsp;voltin jännitteellä – Tukesin A-toimintaoikeuden mukaisesti. Valitse osa-alue tai pyydä tarjous suoraan.
       </PageHeader>
 
       <nav aria-label="Palvelut tällä sivulla" className="border-b border-line bg-snow">
