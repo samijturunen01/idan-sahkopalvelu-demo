@@ -129,7 +129,10 @@ Phase 13–14 – deployment and handover.
 
 ## Deployment status
 
-See the table at the top; updated after the deploy.
+Deployed 8.12.2026 via GitHub Actions (CI + Deploy green). Pages source = GitHub Actions;
+`DEPLOY_ENABLED=true` on this repository only. Live check: all routes 200, unknown URL 404, noindex,
+"Konseptidemo" in the footer, no console errors and no overflow at 1366 and 390 px, intro plays and
+ends, `?palvelu=` preselect works, demo form shows "Demoversio – viestiä ei lähetetty.".
 
 ## Next recommended action
 
