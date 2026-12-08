@@ -12,12 +12,40 @@
  * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
  * in the project's own components.
  */
+/*
+ * IDÄN SÄHKÖPALVELU – concept "Idän linja" (the eastern line): a rural power line running over the
+ * vaara hills of Tuupovaara towards the sunrise. Brand kit: docs/PROJECT_STATUS.md → Brand kit.
+ * The company has no logo; these are concept tokens (customer approval needed).
+ */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  /* Night indigo – winter dusk over the eastern vaara; main brand colour, theme-color. */
+  --color-night: #141a38;
+  --color-night-2: #1c2550;
+  --color-night-3: #2c3870;
+  --color-night-4: #3b4a8c;
+  /* Signal yellow – the Ä dots, the insulators, the sun; CTAs on any background. */
+  --color-volt: #ffc62b;
+  --color-volt-soft: #ffe08a;
+  /* Derived from volt for text and small marks on light backgrounds (≥ 4.5:1 on paper). */
+  --color-volt-deep: #7a5200;
+  /* Neutrals tinted towards the indigo (birch paper, frost, lines). */
+  --color-paper: #f5f4ef;
+  --color-snow: #fbfbf8;
+  --color-frost: #e9e9f0;
+  --color-line: #d5d6e0;
+  --color-ink: #141a38;
+  --color-slate: #4a5072;
+  --color-haze: #aab1d6;
+  --color-cloud: #c9cde6;
+  --color-error: #b3261e;
+
+  --font-display: 'Saira Variable', 'Saira', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html {
+    --header-offset: 72px;
     /* Anchor targets land below the sticky header (useStickyHeaderOffset keeps it exact).
        Also give --header-offset a CSS default matching the header design. */
     scroll-padding-top: var(--header-offset, 0px);
@@ -25,10 +53,46 @@
     text-size-adjust: 100%;
   }
 
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    /* Never hyphenate display text (Master Prompt §4 Word breaks). */
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-night);
+  }
+
   /* Visible keyboard focus everywhere; restyle per design but never remove. */
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 3px solid var(--color-night-4);
     outline-offset: 3px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-volt);
   }
 
   /* Programmatic focus targets (route changes, skip link, in-page sections). */
@@ -110,4 +174,289 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Components (in a layer so utilities such as `hidden` still win)
+ * --------------------------------------------------------------------------------------------- */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  /* One-column grids never grow past the page width (long words, wide cards). Utilities such as
+     lg:grid-cols-[…] still win because they live in the later utilities layer. */
+  .wrap.grid,
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.15;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+  .btn .arrow {
+    transition: transform 0.2s;
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    background: var(--color-volt);
+    color: var(--color-night);
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.14);
+  }
+  .btn-primary:hover {
+    background: var(--color-volt-soft);
+  }
+  .btn-dark {
+    background: var(--color-night);
+    color: var(--color-snow);
+  }
+  .btn-dark:hover {
+    background: var(--color-night-3);
+  }
+  .btn-ghost {
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 2px var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-snow);
+  }
+  .on-night .btn-ghost {
+    color: var(--color-snow);
+    box-shadow: inset 0 0 0 2px var(--color-haze);
+  }
+  .on-night .btn-ghost:hover {
+    background: var(--color-snow);
+    color: var(--color-night);
+    box-shadow: inset 0 0 0 2px var(--color-snow);
+  }
+
+  /* Eyebrow: the two Ä dots before a short label (the brand motif). */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-volt-deep);
+  }
+  .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 1.35rem;
+    height: 0.5rem;
+    background:
+      radial-gradient(circle at 0.25rem 50%, var(--color-volt) 0.22rem, transparent 0.24rem),
+      radial-gradient(circle at 1.1rem 50%, var(--color-volt) 0.22rem, transparent 0.24rem);
+    box-shadow: none;
+  }
+  .on-paper .eyebrow::before,
+  .eyebrow.on-light::before {
+    background:
+      radial-gradient(circle at 0.25rem 50%, var(--color-volt-deep) 0.22rem, transparent 0.24rem),
+      radial-gradient(circle at 1.1rem 50%, var(--color-volt) 0.22rem, transparent 0.24rem);
+  }
+  .on-night .eyebrow {
+    color: var(--color-volt);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Lists: two small dots joined by a wire = "connected". */
+  .wirelist {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .wirelist > li {
+    position: relative;
+    padding-left: 2.1rem;
+  }
+  .wirelist > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 1.35rem;
+    height: 0.55rem;
+    background:
+      radial-gradient(circle at 0.22rem 50%, var(--color-volt-deep) 0.2rem, transparent 0.22rem),
+      radial-gradient(circle at 1.13rem 50%, var(--color-volt-deep) 0.2rem, transparent 0.22rem),
+      linear-gradient(var(--color-volt-deep), var(--color-volt-deep)) center / 0.9rem 1.5px no-repeat;
+  }
+  .on-night .wirelist > li::before {
+    background:
+      radial-gradient(circle at 0.22rem 50%, var(--color-volt) 0.2rem, transparent 0.22rem),
+      radial-gradient(circle at 1.13rem 50%, var(--color-volt) 0.2rem, transparent 0.22rem),
+      linear-gradient(var(--color-volt), var(--color-volt)) center / 0.9rem 1.5px no-repeat;
+  }
+
+  /* Photo frame: a stock illustration, always tagged. Reveal = a wipe like current along a wire. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    background: var(--color-frost);
+  }
+  .photo-tag {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(20 26 56 / 0.82);
+    color: var(--color-snow);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* Tab panels share one grid cell: every option has the height of the tallest one. */
+  .panel-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel-stack > * {
+    grid-area: 1 / 1;
+  }
+  .panel-stack > [data-hidden='true'] {
+    visibility: hidden;
+  }
+
+  /* Catenary divider (the sagging wire between two poles). */
+  .wire-rule {
+    display: block;
+    width: 100%;
+    height: 28px;
+    color: var(--color-line);
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Scroll reveals (decoration only; content is visible without JavaScript and with reduced motion)
+ * --------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal='wipe'] {
+    clip-path: inset(0 100% 0 0 round 1.25rem);
+    transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  html.js [data-reveal='wipe'].is-in {
+    clip-path: inset(0 0 0 0 round 1.25rem 1.25rem 1.25rem 0.25rem);
+  }
+  html.js [data-reveal='rise'] {
+    transform: translateY(18px);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.js [data-reveal='rise'].is-in {
+    transform: none;
+  }
+  html.js [data-reveal='wire'] path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  html.js [data-reveal='wire'].is-in path {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Signature hero moment – "Linja syttyy" (html.intro = fresh home load, see src/core/intro.ts).
+ * The wires draw from pole to pole across the vaara towards the east, each pole's two insulators
+ * (the Ä dots) light up as the current reaches them, and the sun rises on the eastern horizon.
+ * Only the decorative SVG moves; text and CTAs are never touched. ~1.45 s, once.
+ * --------------------------------------------------------------------------------------------- */
+.pano .wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.intro .pano .wire {
+  animation: wire-draw 0.42s cubic-bezier(0.45, 0, 0.55, 1) both;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+html.intro .pano .insulator {
+  animation: insulator-on 0.3s ease-out both;
+  animation-delay: calc(var(--i) * 0.16s + 0.12s);
+}
+html.intro .pano .sun {
+  animation: sun-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+html.intro .pano .sun-glow {
+  animation: glow-in 1.3s ease-out 0.15s both;
+}
+@keyframes wire-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes insulator-on {
+  from {
+    fill: var(--color-night-4);
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes sun-rise {
+  from {
+    transform: translateY(70px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes glow-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.pano .insulator {
+  transform-box: fill-box;
+  transform-origin: center;
 }

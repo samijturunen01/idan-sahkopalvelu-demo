@@ -118,25 +118,26 @@ export const site = {
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
+    legalName: 'Idän Sähköpalvelu Oy',
+    businessId: '2887852-8',
+    phone: '040 843 9271',
+    email: 'tuupanen@gmail.com',
+    // The registered street address is an apartment (residential) → only the locality is shown.
+    address: { street: '', postalCode: '82730', city: 'Tuupovaara', country: 'FI' },
+    areaServed: ['Tuupovaara', 'Joensuu'],
     sameAs: [],
-    schemaType: 'LocalBusiness',
+    schemaType: 'Electrician',
   },
   seo: {
     titleTemplate: '%s | Idän Sähköpalvelu Oy',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Idän Sähköpalvelu Oy – sähköasennukset ja korjaukset Tuupovaarasta, Tukesin rekisteröimä sähköurakoitsija.',
   },
   forms: {
-    captchaAction: 'contact',
+    captchaAction: 'tarjouspyynto',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-08',
     retention: {},
     embeds: [],
   },
@@ -146,6 +147,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['saira-latin-wght-normal', 'ibm-plex-sans-latin-wght-normal'],
   },
 } satisfies SiteConfig as SiteConfig
